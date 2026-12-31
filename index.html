@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIYA TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090817;color:#fff;font-family:Arial,sans-serif}
+header{background:#17102c;text-align:center;padding:20px;border-bottom:2px solid #8b5cf6}
+header h1{margin:0;color:#c4a5ff;font-size:26px}
+header p{color:#aaa;margin:6px 0 0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:#100d20}
+button{background:#7c3aed;color:#fff;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
+.container{max-width:900px;margin:auto;padding:14px}
+.card{background:#17132a;border:1px solid #30264d;padding:15px;border-radius:12px;margin-bottom:14px}
+h2{font-size:19px;color:#c4a5ff}
+input,select{width:100%;padding:12px;margin:7px 0;background:#211a36;border:1px solid #51416e;border-radius:7px;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.product{background:#1b1730;padding:13px;text-align:center;border:1px solid #40305e;border-radius:10px}
+.product .emoji{font-size:32px}
+.product b{display:block;margin:9px 0}
+.price{color:#c4a5ff;font-size:20px;font-weight:bold}
+.product button{width:100%;margin-top:10px}
+.small{font-size:12px;color:#aaa}
+footer{text-align:center;color:#888;padding:25px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💜 RIYA TOP UP</h1>
+<p>Fast • Trusted • Digital Store</p>
+</header>
+
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('services')">🎮 Services</button>
+<button onclick="show('contact')">📞 Contact</button>
+</nav>
+
+<main class="container">
+
+<section id="home">
+<div class="card">
+<h2>স্বাগতম RIYA TOP UP-এ</h2>
+<p>আপনার পছন্দের ডিজিটাল সার্ভিস অর্ডার করুন।</p>
+<p class="small">অর্ডার করতে প্যাকেজ নির্বাচন করে Player UID দিন।</p>
+</div>
+<div class="card">
+<h2>🔥 জনপ্রিয় সার্ভিস</h2>
+<div class="grid">
+<div class="product"><div class="emoji">💎</div><b>Free Fire</b><button onclick="filter('Free Fire')">View Packages</button></div>
+<div class="product"><div class="emoji">🎮</div><b>PUBG UC</b><button onclick="filter('PUBG')">View Packages</button></div>
+<div class="product"><div class="emoji">🪙</div><b>TikTok Coins</b><button onclick="filter('TikTok')">View Packages</button></div>
+<div class="product"><div class="emoji">▶️</div><b>YouTube Premium</b><button onclick="filter('Subscription')">View Packages</button></div>
+</div>
+</div>
+</section>
+
+<section id="services" class="hidden">
+<div class="card">
+<h2>🎮 All Services</h2>
+<select id="category" onchange="render()">
+<option value="all">সব সার্ভিস</option>
+<option>Free Fire</option>
+<option>PUBG</option>
+<option>TikTok</option>
+<option>Subscription</option>
+</select>
+<input id="search" placeholder="সার্ভিস খুঁজুন..." oninput="render()">
+<div class="grid" id="products"></div>
+</div>
+</section>
+
+<section id="contact" class="hidden">
+<div class="card">
+<h2>📞 Customer Support</h2>
+<p>WhatsApp: 01876411930</p>
+<button onclick="window.open('https://wa.me/8801876411930','_blank')">WhatsApp Support</button>
+<hr>
+<p>Telegram Support</p>
+<button onclick="window.open('https://t.me/CTKAKASHFF','_blank')">Telegram</button>
+</div>
+</section>
+
+</main>
+
+<footer>RIYA TOP UP © 2027</footer>
+
+<script>
+const data=[
+{id:1,name:"Free Fire Diamond",cat:"Free Fire",price:0,emoji:"💎"},
+{id:2,name:"Weekly Membership",cat:"Free Fire",price:0,emoji:"🎫"},
+{id:3,name:"Monthly Membership",cat:"Free Fire",price:0,emoji:"🎟️"},
+{id:4,name:"Level Up Pass",cat:"Free Fire",price:0,emoji:"🚀"},
+{id:5,name:"PUBG UC",cat:"PUBG",price:0,emoji:"🎮"},
+{id:6,name:"TikTok Coins",cat:"TikTok",price:0,emoji:"🪙"},
+{id:7,name:"YouTube Premium",cat:"Subscription",price:0,emoji:"▶️"},
+{id:8,name:"Spotify Premium",cat:"Subscription",price:0,emoji:"🎵"}
+];
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+if(id==="services")render();
+}
+function filter(cat){
+show("services");
+document.getElementById("category").value=cat;
+render();
+}
+function render(){
+let cat=document.getElementById("category").value;
+let q=document.getElementById("search").value.toLowerCase();
+let list=data.filter(p=>(cat==="all"||p.cat===cat)&&p.name.toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.map(p=>`
+<div class="product">
+<div class="emoji">${p.emoji}</div>
+<b>${p.name}</b>
+<div class="price">৳${p.price||"Price Coming Soon"}</div>
+<button onclick="order(${p.id})">Order Now</button>
+</div>`).join("");
+}
+function order(id){
+let p=data.find(x=>x.id===id);
+let uid=prompt("আপনার Player UID লিখুন:");
+if(!uid)return;
+let msg="RIYA TOP UP ORDER\nPackage: "+p.name+"\nPrice: "+p.price+"\nPlayer UID: "+uid;
+window.open("https://wa.me/8801876411930?text="+encodeURIComponent(msg),"_blank");
+}
+show("home");
+</script>
+</body>
+</html>
