@@ -24,6 +24,10 @@ input,select{width:100%;padding:12px;margin:7px 0;background:#211a36;border:1px 
 .price{color:#c4a5ff;font-size:20px;font-weight:bold}
 .product button{width:100%;margin-top:10px}
 .small{font-size:12px;color:#aaa}
+.hidden{display:none}
+.admin-item{background:#211a36;padding:12px;border-radius:9px;margin:10px 0}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-actions button{flex:1}
 footer{text-align:center;color:#888;padding:25px}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -39,6 +43,7 @@ footer{text-align:center;color:#888;padding:25px}
 <button onclick="show('home')">🏠 Home</button>
 <button onclick="show('services')">🎮 Services</button>
 <button onclick="show('contact')">📞 Contact</button>
+<button onclick="show('admin')">🔐 Admin</button>
 </nav>
 
 <main class="container">
@@ -86,12 +91,44 @@ footer{text-align:center;color:#888;padding:25px}
 </div>
 </section>
 
+<section id="admin" class="hidden">
+<div class="card">
+<h2>🔐 Admin Login</h2>
+<p class="small">এটি ব্যক্তিগত নিরাপদ লগইন নয়; ডেমো ব্যবস্থাটি শুধু পরীক্ষার জন্য।</p>
+<input id="adminPass" type="password" placeholder="Demo Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage" class="small"></p>
+</div>
+
+<div id="adminPanel" class="card hidden">
+<h2>⚙️ Admin Dashboard</h2>
+<p>প্যাকেজ যোগ, দাম পরিবর্তন ও ডিলিট করতে পারবে।</p>
+
+<h3>➕ নতুন প্যাকেজ</h3>
+<input id="newName" placeholder="প্যাকেজের নাম">
+<select id="newCat">
+<option>Free Fire</option>
+<option>PUBG</option>
+<option>TikTok</option>
+<option>Subscription</option>
+</select>
+<input id="newPrice" type="number" min="0" placeholder="দাম">
+<input id="newEmoji" placeholder="Emoji যেমন 💎">
+<button onclick="addProduct()">Add Package</button>
+
+<hr>
+<h3>📦 সব প্যাকেজ পরিচালনা</h3>
+<div id="adminProducts"></div>
+<button onclick="logout()" style="background:#b91c1c">Logout</button>
+</div>
+</section>
+
 </main>
 
 <footer>RIYA TOP UP © 2027</footer>
 
 <script>
-const data=[
+const defaultData=[
 {id:1,name:"Free Fire Diamond",cat:"Free Fire",price:0,emoji:"💎"},
 {id:2,name:"Weekly Membership",cat:"Free Fire",price:0,emoji:"🎫"},
 {id:3,name:"Monthly Membership",cat:"Free Fire",price:0,emoji:"🎟️"},
@@ -102,16 +139,30 @@ const data=[
 {id:8,name:"Spotify Premium",cat:"Subscription",price:0,emoji:"🎵"}
 ];
 
+let data;
+try{
+data=JSON.parse(localStorage.getItem("riyaProducts"))||defaultData;
+}catch(e){data=defaultData;}
+
+function save(){
+localStorage.setItem("riyaProducts",JSON.stringify(data));
+render();
+renderAdmin();
+}
+
 function show(id){
 document.querySelectorAll("main section").forEach(s=>s.style.display="none");
 document.getElementById(id).style.display="block";
 if(id==="services")render();
+if(id==="admin")renderAdmin();
 }
+
 function filter(cat){
 show("services");
 document.getElementById("category").value=cat;
 render();
 }
+
 function render(){
 let cat=document.getElementById("category").value;
 let q=document.getElementById("search").value.toLowerCase();
@@ -119,19 +170,112 @@ let list=data.filter(p=>(cat==="all"||p.cat===cat)&&p.name.toLowerCase().include
 document.getElementById("products").innerHTML=list.map(p=>`
 <div class="product">
 <div class="emoji">${p.emoji}</div>
-<b>${p.name}</b>
-<div class="price">৳${p.price||"Price Coming Soon"}</div>
+<b>${escapeHTML(p.name)}</b>
+<div class="price">${Number(p.price)>0?"৳"+p.price:"Price Coming Soon"}</div>
 <button onclick="order(${p.id})">Order Now</button>
 </div>`).join("");
 }
+
 function order(id){
 let p=data.find(x=>x.id===id);
+if(!p)return;
+if(Number(p.price)<=0){
+alert("এই প্যাকেজের দাম এখনো যোগ করা হয়নি।");
+return;
+}
 let uid=prompt("আপনার Player UID লিখুন:");
 if(!uid)return;
-let msg="RIYA TOP UP ORDER\nPackage: "+p.name+"\nPrice: "+p.price+"\nPlayer UID: "+uid;
+let msg="RIYA TOP UP ORDER\nPackage: "+p.name+"\nPrice: ৳"+p.price+"\nPlayer UID: "+uid;
 window.open("https://wa.me/8801876411930?text="+encodeURIComponent(msg),"_blank");
 }
+
+function login(){
+let pass=document.getElementById("adminPass").value;
+if(pass==="CHANGE-THIS-DEMO"){
+document.getElementById("adminPanel").classList.remove("hidden");
+document.getElementById("loginMessage").innerText="Demo Login Successful";
+renderAdmin();
+}else{
+document.getElementById("loginMessage").innerText="ভুল পাসওয়ার্ড";
+}
+}
+
+function logout(){
+document.getElementById("adminPanel").classList.add("hidden");
+document.getElementById("adminPass").value="";
+document.getElementById("loginMessage").innerText="";
+}
+
+function addProduct(){
+let name=document.getElementById("newName").value.trim();
+let cat=document.getElementById("newCat").value;
+let price=Number(document.getElementById("newPrice").value);
+let emoji=document.getElementById("newEmoji").value.trim()||"📦";
+if(!name||!Number.isFinite(price)||price<0){
+alert("সঠিক নাম ও দাম দিন");
+return;
+}
+data.push({id:Date.now(),name,cat,price,emoji});
+save();
+document.getElementById("newName").value="";
+document.getElementById("newPrice").value="";
+document.getElementById("newEmoji").value="";
+alert("প্যাকেজ যোগ হয়েছে");
+}
+
+function changePrice(id){
+let p=data.find(x=>x.id===id);
+if(!p)return;
+let value=prompt("নতুন দাম লিখুন:",p.price);
+if(value===null)return;
+let price=Number(value);
+if(value.trim()===""||!Number.isFinite(price)||price<0){
+alert("সঠিক দাম দিন");
+return;
+}
+p.price=price;
+save();
+}
+
+function changeName(id){
+let p=data.find(x=>x.id===id);
+if(!p)return;
+let name=prompt("নতুন নাম লিখুন:",p.name);
+if(name&&name.trim()){
+p.name=name.trim();
+save();
+}
+}
+
+function deleteProduct(id){
+if(!confirm("এই প্যাকেজটি মুছে ফেলতে চান?"))return;
+data=data.filter(p=>p.id!==id);
+save();
+}
+
+function renderAdmin(){
+let el=document.getElementById("adminProducts");
+if(!el)return;
+el.innerHTML=data.map(p=>`
+<div class="admin-item">
+<b>${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</b>
+<p>সার্ভিস: ${escapeHTML(p.cat)} | দাম: ৳${p.price}</p>
+<div class="admin-actions">
+<button onclick="changePrice(${p.id})">দাম পরিবর্তন</button>
+<button onclick="changeName(${p.id})">নাম পরিবর্তন</button>
+<button style="background:#b91c1c" onclick="deleteProduct(${p.id})">Delete</button>
+</div>
+</div>`).join("");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
 show("home");
+render();
 </script>
 </body>
 </html>
