@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIYA TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090817;color:white;font-family:Arial,sans-serif}
+header{background:#17102c;padding:22px;text-align:center;border-bottom:2px solid #a855f7}
+header h1{margin:0;color:#d8a5ff;font-size:27px}
+header p{margin:7px 0 0;color:#c7b8dc}
+nav{display:flex;justify-content:center;gap:18px;padding:14px;background:#110d20;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.container{max-width:1000px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,#5421a5,#17102c);padding:28px 18px;border-radius:16px;text-align:center}
+.hero h2{font-size:25px}
+button{background:#a855f7;color:white;border:0;padding:11px 16px;border-radius:9px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #51416d;border-radius:8px;background:#17102c;color:white}
+.section-title{color:#d8a5ff;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:#17102c;padding:16px;border:1px solid #39264e;border-radius:13px;text-align:center}
+.card h3{font-size:16px}
+.price{color:#d8a5ff;font-size:19px;font-weight:bold}
+.card button{width:100%;margin-top:10px}
+.panel{background:#17102c;padding:18px;border-radius:13px;margin-top:20px}
+footer{text-align:center;background:#17102c;padding:22px;margin-top:35px;color:#c7b8dc}
+.small{font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💜 RIYA TOP UP</h1>
+<p>Your Trusted Digital Gaming Store</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#account">Account</a>
+<a href="#support">Support</a>
+</nav>
+
+<div class="container">
+
+<section class="hero" id="home">
+<h2>Welcome To RIYA TOP UP</h2>
+<p>Fast • Easy • Trusted Digital Services</p>
+<button onclick="document.getElementById('services').scrollIntoView()">Explore Services</button>
+</section>
+
+<h2 class="section-title" id="services">🔥 Our Services</h2>
+<input id="search" placeholder="🔍 Search packages..." oninput="showProducts()">
+<select id="category" onchange="showProducts()">
+<option value="all">All Services</option>
+<option value="Free Fire">Free Fire</option>
+<option value="PUBG">PUBG UC</option>
+<option value="Social">Social Services</option>
+<option value="Premium">Premium Services</option>
+</select>
+<div class="grid" id="products"></div>
+
+<div class="panel" id="account">
+<h2>👤 Demo Account</h2>
+<input id="username" placeholder="Your Name">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Register / Login</button>
+<p id="accountMessage">Demo account only. No real authentication.</p>
+<h3>💰 Demo Wallet</h3>
+<p>Balance: ৳<span id="balance">0</span></p>
+<button onclick="addDemoMoney()">Add Demo Money</button>
+<p class="small">Demo balance has no real monetary value.</p>
+</div>
+
+<div class="panel">
+<h2>🛠️ Demo Admin Panel</h2>
+<p>নতুন প্যাকেজ যোগ করার জন্য নিচের তথ্য দাও।</p>
+<input id="newName" placeholder="Package Name">
+<input id="newPrice" type="number" placeholder="Demo Price">
+<button onclick="addProduct()">Add Package</button>
+<p class="small">এই ডেমো অ্যাডমিন প্যানেল শুধু এই ব্রাউজারে কাজ করে। এটি নিরাপদ বা লাইভ অ্যাডমিন সিস্টেম নয়।</p>
+</div>
+
+<div class="panel" id="support">
+<h2>📞 Customer Support</h2>
+<p>WhatsApp: 01876411930</p>
+<button onclick="window.open('https://wa.me/8801876411930','_blank')">WhatsApp Support</button>
+<br><br>
+<button onclick="window.open('https://t.me/CTKAKASHFF','_blank')">Telegram Support</button>
+</div>
+
+</div>
+
+<footer>
+<h3>💜 RIYA TOP UP</h3>
+<p>Thank You For Visiting Our Store</p>
+<p>© 2027 RIYA TOP UP</p>
+</footer>
+
+<script>
+let products=[
+{name:"25 Diamonds",category:"Free Fire",price:25},
+{name:"50 Diamonds",category:"Free Fire",price:45},
+{name:"115 Diamonds",category:"Free Fire",price:90},
+{name:"240 Diamonds",category:"Free Fire",price:180},
+{name:"Weekly Membership",category:"Free Fire",price:150},
+{name:"Monthly Membership",category:"Free Fire",price:700},
+{name:"Level Up Pass",category:"Free Fire",price:180},
+{name:"PUBG 60 UC",category:"PUBG",price:100},
+{name:"PUBG 325 UC",category:"PUBG",price:450},
+{name:"TikTok Coins",category:"Social",price:100},
+{name:"YouTube Premium",category:"Premium",price:150},
+{name:"Spotify Premium",category:"Premium",price:120}
+];
+
+function showProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let c=document.getElementById("category").value;
+let list=products.filter(p=>(p.name.toLowerCase().includes(q))&&(c==="all"||p.category===c));
+document.getElementById("products").innerHTML=list.map((p,i)=>`
+<div class="card">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<p class="price">৳${p.price}</p>
+<button onclick="order('${p.name}',${p.price})">Order Now</button>
+</div>`).join("");
+}
+
+function order(name,price){
+let uid=prompt("Enter your Player UID / Account Details:");
+if(!uid)return;
+let message="RIYA TOP UP ORDER%0AService: "+encodeURIComponent(name)+"%0APrice: ৳"+price+"%0AUID: "+encodeURIComponent(uid);
+window.open("https://wa.me/8801876411930?text="+message,"_blank");
+}
+
+function register(){
+let n=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+if(!n||!p){alert("Enter name and password");return;}
+localStorage.setItem("riyaDemoUser",n);
+document.getElementById("accountMessage").innerText="Welcome, "+n+"! Demo login successful.";
+}
+
+function addDemoMoney(){
+let b=Number(localStorage.getItem("riyaDemoBalance")||0)+100;
+localStorage.setItem("riyaDemoBalance",b);
+document.getElementById("balance").innerText=b;
+alert("৳100 Demo Money Added");
+}
+
+function addProduct(){
+let n=document.getElementById("newName").value;
+let p=Number(document.getElementById("newPrice").value);
+if(!n||!p||p<0){alert("Enter valid package details");return;}
+products.push({name:n,category:"Social",price:p});
+showProducts();
+alert("Demo package added");
+}
+
+document.getElementById("balance").innerText=localStorage.getItem("riyaDemoBalance")||0;
+showProducts();
+</script>
+</body>
+</html>
