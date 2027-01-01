@@ -4,604 +4,317 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RIYA TOP UP</title>
-<style>.main-banner {
-  width: 100%;
-  padding: 8px;
-  box-sizing: border-box;
-}
-
-.main-banner img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border: 2px solid #8b00ff;
-  border-radius: 12px;
-  box-shadow: 0 0 18px #8b00ff;
-}
+<title>RIYA TOP UP | Premium Digital Store</title>
+<style>
 *{box-sizing:border-box}
-body{margin:0;background:#090817;color:#fff;font-family:Arial,sans-serif}
-header{background:#17102c;text-align:center;padding:20px;border-bottom:2px solid #8b5cf6}
-header h1{margin:0;color:#c4a5ff;font-size:26px}
-header p{color:#aaa;margin:6px 0 0}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:#100d20}
-button{background:#7c3aed;color:#fff;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
-.container{max-width:900px;margin:auto;padding:14px}
-.card{background:#17132a;border:1px solid #30264d;padding:15px;border-radius:12px;margin-bottom:14px}
-h2{font-size:19px;color:#c4a5ff}
-input,select{width:100%;padding:12px;margin:7px 0;background:#211a36;border:1px solid #51416e;border-radius:7px;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.product{background:#1b1730;padding:13px;text-align:center;border:1px solid #40305e;border-radius:10px}
-.product .emoji{font-size:32px}
-.product b{display:block;margin:9px 0}
-.price{color:#c4a5ff;font-size:20px;font-weight:bold}
-.product button{width:100%;margin-top:10px}
-.small{font-size:12px;color:#aaa}
-.hidden{display:none}
-.admin-item{background:#211a36;padding:12px;border-radius:9px;margin:10px 0}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
-.admin-actions button{flex:1}
-footer{text-align:center;color:#888;padding:25px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+:root{
+ --bg:#090817;--card:#17122b;--purple:#8b5cf6;
+ --light:#c4a5ff;--white:#fff;--muted:#aaa0c5;
+}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,sans-serif;padding-bottom:75px;
+}
+a{color:inherit;text-decoration:none}
+header{
+ background:#120d25;border-bottom:1px solid #39245b;
+ padding:15px;position:sticky;top:0;z-index:10;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:21px;font-weight:900;color:#d8b4fe}
+.logo span{color:white}
+.header-btn{
+ background:#302052;border:1px solid var(--purple);
+ padding:9px 13px;border-radius:10px;color:white;
+}
+.container{max-width:1150px;margin:auto;padding:15px}
+.banner{
+ border:1px solid var(--purple);border-radius:18px;
+ overflow:hidden;margin:12px 0 22px;
+ box-shadow:0 0 25px #8b5cf633;
+}
+.banner img{width:100%;height:auto;display:block}
+.hero{
+ padding:28px 20px;border-radius:18px;
+ background:linear-gradient(130deg,#37126a,#17102c,#090817);
+ border:1px solid #7041a6;margin-bottom:22px;
+}
+.hero small{color:#d8b4fe;letter-spacing:2px}
+.hero h1{font-size:32px;line-height:1.2;margin:15px 0}
+.hero h1 span{color:#c084fc}
+.hero p{color:#c9bddf;font-size:14px}
+.primary{
+ display:inline-block;padding:12px 20px;
+ background:linear-gradient(90deg,#9333ea,#6d28d9);
+ border-radius:10px;font-weight:bold;margin-top:8px;
+}
+.search{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #503478;background:#17122b;
+ color:white;font-size:15px;outline:none;
+ margin:10px 0 20px;
+}
+.heading{font-size:20px;color:#e9d5ff;margin:25px 0 15px}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+}
+.category{
+ background:var(--card);border:1px solid #49316b;
+ border-radius:13px;text-align:center;padding:15px 5px;
+ font-size:25px;
+}
+.category b{display:block;font-size:12px;margin-top:8px}
+.category:active,.product:active{transform:scale(.97)}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.product{
+ background:var(--card);border:1px solid #49316b;
+ border-radius:15px;padding:15px;transition:.2s;
+}
+.product .emoji{font-size:35px}
+.product h3{font-size:15px;margin:12px 0 7px}
+.product p{font-size:12px;color:var(--muted)}
+.price{color:#d8b4fe;font-weight:bold;font-size:13px}
+.order-btn{
+ width:100%;border:0;background:#7136c9;color:white;
+ border-radius:9px;padding:11px;margin-top:12px;
+ font-weight:bold;cursor:pointer;
+}
+.offer{
+ padding:20px;border-radius:16px;
+ background:linear-gradient(120deg,#4b167c,#21103b);
+ border:1px solid #a855f7;margin-top:24px;
+}
+.offer h2{color:#f0d5ff}
+.features{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.feature{
+ padding:17px;background:var(--card);
+ border:1px solid #49316b;border-radius:13px;
+}
+.feature b{display:block;margin-top:8px}
+.feature small{color:var(--muted)}
+.panel{
+ padding:18px;background:#17122b;
+ border:1px solid #7041a6;border-radius:15px;margin-top:18px;
+}
+.panel input{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #49316b;border-radius:9px;
+ background:#090817;color:white;
+}
+footer{
+ text-align:center;padding:25px 10px;
+ color:#a99aba;font-size:12px;margin-top:30px;
+ border-top:1px solid #39245b;
+}
+footer a{color:#d8b4fe;margin:8px}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ display:flex;justify-content:space-around;
+ background:#17102b;border-top:1px solid #503478;
+ padding:12px 3px;z-index:20;
+}
+.bottom-nav a{font-size:11px;text-align:center;color:#d8b4fe}
+.bottom-nav span{display:block;font-size:19px;margin-bottom:3px}
+.hidden{display:none!important}
+@media(min-width:700px){
+ .products{grid-template-columns:repeat(4,1fr)}
+ .categories{grid-template-columns:repeat(8,1fr)}
+ .features{grid-template-columns:repeat(4,1fr)}
+ .hero h1{font-size:46px}
+}
 </style>
 </head>
-<!-- RIYA TOP UP PREMIUM FEATURES -->
-
-<section class="premium-features">
-
-<h2>✨ RIYA TOP UP SERVICES</h2>
-<p>Manage Your Digital Shopping</p>
-
-<div class="feature-grid">
-
-<a href="#add-money" class="feature-card">
-💰
-<h3>Add Money</h3>
-<p>Add balance to your account</p>
-</a>
-
-<a href="#orders" class="feature-card">
-📦
-<h3>My Orders</h3>
-<p>Check your orders</p>
-</a>
-
-<a href="#wishlist" class="feature-card">
-❤️
-<h3>Wishlist</h3>
-<p>Your favorite products</p>
-</a>
-
-<a href="#offers" class="feature-card">
-🎁
-<h3>Offers & Coupons</h3>
-<p>Special offers</p>
-</a>
-
-<a href="#support" class="feature-card">
-🎧
-<h3>Customer Support</h3>
-<p>Get help anytime</p>
-</a>
-
-<a href="#admin" class="feature-card">
-🛠️
-<h3>Admin Panel</h3>
-<p>Store management</p>
-</a>
-
-</div>
-</section>
-
-<style>
-.premium-features {
-  padding: 25px 12px;
-  text-align: center;
-  color: white;
-}
-
-.premium-features h2 {
-  color: #c4a5ff;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  max-width: 900px;
-  margin: 20px auto;
-}
-
-.feature-card {
-  background: #17102c;
-  border: 1px solid #8b5cf6;
-  border-radius: 14px;
-  padding: 20px 8px;
-  color: white;
-  text-decoration: none;
-  font-size: 25px;
-  transition: .3s;
-}
-
-.feature-card h3 {
-  font-size: 16px;
-  margin: 10px 0 5px;
-}
-
-.feature-card p {
-  font-size: 12px;
-  color: #c4a5ff;
-}
-
-.feature-card:hover {
-  background: #302052;
-  transform: translateY(-3px);
-}
-
-@media(min-width:700px) {
-  .feature-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-<!-- RIYA TOP UP PREMIUM HOME -->
-
-<section class="riya-premium">
-
-  <div class="welcome-box">
-    <span class="welcome-tag">WELCOME TO RIYA TOP UP</span>
-    <h1>Everything Digital.<br>
-    <span>All in One Place.</span></h1>
-    <p>Your Trusted Digital Shopping Destination</p>
-    <a href="#shop" class="shop-btn">Explore Store →</a>
-  </div>
-
-  <div class="offer-box">
-    <span>🔥 SPECIAL COLLECTION</span>
-    <h2>Premium Digital Services</h2>
-    <p>Gaming • Subscription • Gift Cards • More</p>
-  </div>
-
-  <h2 class="section-heading">✦ Explore Categories</h2>
-
-  <div class="premium-grid">
-    <a href="#freefire">🔥<b>Free Fire</b><small>Diamonds & Pass</small></a>
-    <a href="#pubg">🎮<b>PUBG UC</b><small>Game Top Up</small></a>
-    <a href="#tiktok">🎵<b>TikTok Coins</b><small>Digital Coins</small></a>
-    <a href="#youtube">▶️<b>YouTube</b><small>Premium Services</small></a>
-    <a href="#capcut">🎬<b>CapCut Pro</b><small>Video Editing</small></a>
-    <a href="#giftcard">🎁<b>Gift Cards</b><small>Digital Vouchers</small></a>
-    <a href="#social">📱<b>Social Media</b><small>Digital Services</small></a>
-    <a href="#more">✨<b>More Services</b><small>Explore More</small></a>
-  </div>
-
-  <h2 class="section-heading">💎 Why Choose RIYA TOP UP?</h2>
-
-  <div class="trust-grid">
-    <div>⚡<b>Fast Service</b><small>Quick order processing</small></div>
-    <div>🔒<b>Customer Safety</b><small>Privacy matters</small></div>
-    <div>🎧<b>Support</b><small>Customer assistance</small></div>
-    <div>💜<b>Premium Store</b><small>Easy shopping experience</small></div>
-  </div>
-
-  <div class="contact-box">
-    <h2>Need Help?</h2>
-    <p>Contact RIYA TOP UP Support</p>
-    <a href="https://wa.me/8801876411930">WhatsApp Support →</a>
-    <a href="https://t.me/CTKAKASHFF">Telegram Support →</a>
-  </div>
-
-</section>
-
-<style>
-.riya-premium {
-  color: white;
-  padding: 18px 12px;
-  font-family: Arial, sans-serif;
-}
-
-.welcome-box {
-  padding: 30px 18px;
-  border-radius: 20px;
-  background: linear-gradient(135deg,#30105d,#130b2c,#090817);
-  border: 1px solid #8b5cf6;
-  box-shadow: 0 8px 30px #8b5cf633;
-}
-
-.welcome-tag {
-  color: #d8b4fe;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.welcome-box h1 {
-  font-size: clamp(27px,6vw,43px);
-  line-height: 1.2;
-  margin: 16px 0;
-}
-
-.welcome-box h1 span {
-  color: #c084fc;
-}
-
-.welcome-box p {
-  color: #d1c5e8;
-  font-size: 13px;
-}
-
-.shop-btn {
-  display: inline-block;
-  background: linear-gradient(90deg,#9333ea,#6d28d9);
-  padding: 12px 20px;
-  color: white;
-  text-decoration: none;
-  border-radius: 10px;
-  margin-top: 12px;
-  font-weight: bold;
-}
-
-.offer-box {
-  margin: 18px 0;
-  padding: 22px;
-  border-radius: 16px;
-  background: linear-gradient(110deg,#491078,#21103c);
-  border: 1px solid #a855f7;
-}
-
-.offer-box span {
-  color: #f0abfc;
-  font-size: 11px;
-}
-
-.offer-box h2 {
-  font-size: 21px;
-}
-
-.offer-box p {
-  color: #ddd6fe;
-  font-size: 12px;
-}
-
-.section-heading {
-  font-size: 19px;
-  margin: 28px 0 15px;
-  color: #e9d5ff;
-}
-
-.premium-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-}
-
-.premium-grid a {
-  background: #17102c;
-  border: 1px solid #633a91;
-  border-radius: 14px;
-  padding: 18px 8px;
-  text-align: center;
-  color: white;
-  text-decoration: none;
-  font-size: 25px;
-  transition: .2s;
-}
-
-.premium-grid a:active {
-  transform: scale(.96);
-}
-
-.premium-grid b,
-.premium-grid small {
-  display: block;
-}
-
-.premium-grid b {
-  font-size: 14px;
-  margin: 9px 0 5px;
-}
-
-.premium-grid small {
-  font-size: 11px;
-  color: #c4a5ff;
-}
-
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-}
-
-.trust-grid div {
-  background: #17102c;
-  border-radius: 13px;
-  padding: 18px 8px;
-  text-align: center;
-  font-size: 23px;
-  border: 1px solid #49316b;
-}
-
-.trust-grid b,
-.trust-grid small {
-  display: block;
-}
-
-.trust-grid b {
-  font-size: 13px;
-  margin: 8px 0;
-}
-
-.trust-grid small {
-  font-size: 11px;
-  color: #c4a5ff;
-}
-
-.contact-box {
-  background: linear-gradient(135deg,#26103e,#120b25);
-  border: 1px solid #8b5cf6;
-  border-radius: 16px;
-  padding: 22px;
-  text-align: center;
-  margin-top: 25px;
-}
-
-.contact-box a {
-  display: inline-block;
-  margin: 7px;
-  padding: 11px 15px;
-  background: #6d28d9;
-  border-radius: 9px;
-  color: white;
-  text-decoration: none;
-  font-size: 12px;
-}
-</style>
-</style><body>
-  <section class="main-banner">
-<img src="file_0000000080189211ba1fa81922a91e2c.png" alt="RIYA TOP UP">
-  </section>
+<body>
 
 <header>
-<h1>💜 RIYA TOP UP</h1>
-<p>Fast • Trusted • Digital Store</p>
+ <div class="logo">RIYA <span>TOP UP</span></div>
+ <a class="header-btn" href="#account">👤 Account</a>
 </header>
-
-<nav>
-<button onclick="show('home')">🏠 Home</button>
-<button onclick="show('services')">🎮 Services</button>
-<button onclick="show('contact')">📞 Contact</button>
-<button onclick="show('admin')">🔐 Admin</button>
-</nav>
 
 <main class="container">
 
-<section id="home">
-<div class="card">
-<h2>স্বাগতম RIYA TOP UP-এ</h2>
-<p>আপনার পছন্দের ডিজিটাল সার্ভিস অর্ডার করুন।</p>
-<p class="small">অর্ডার করতে প্যাকেজ নির্বাচন করে Player UID দিন।</p>
+<!-- MAIN BANNER -->
+<div class="banner">
+ <img src="file_0000000080189211ba1fa81922a91e2c.png"
+ alt="RIYA TOP UP Banner">
 </div>
-<div class="card">
-<h2>🔥 জনপ্রিয় সার্ভিস</h2>
-<div class="grid">
-<div class="product"><div class="emoji">💎</div><b>Free Fire</b><button onclick="filter('Free Fire')">View Packages</button></div>
-<div class="product"><div class="emoji">🎮</div><b>PUBG UC</b><button onclick="filter('PUBG')">View Packages</button></div>
-<div class="product"><div class="emoji">🪙</div><b>TikTok Coins</b><button onclick="filter('TikTok')">View Packages</button></div>
-<div class="product"><div class="emoji">▶️</div><b>YouTube Premium</b><button onclick="filter('Subscription')">View Packages</button></div>
-</div>
-</div>
+
+<section class="hero">
+ <small>WELCOME TO RIYA TOP UP</small>
+ <h1>Everything Digital.<br><span>All in One Place.</span></h1>
+ <p>Your Digital Shopping Destination</p>
+ <a href="#shop" class="primary">Explore Store →</a>
 </section>
 
-<section id="services" class="hidden">
-<div class="card">
-<h2>🎮 All Services</h2>
-<select id="category" onchange="render()">
-<option value="all">সব সার্ভিস</option>
-<option>Free Fire</option>
-<option>PUBG</option>
-<option>TikTok</option>
-<option>Subscription</option>
-</select>
-<input id="search" placeholder="সার্ভিস খুঁজুন..." oninput="render()">
-<div class="grid" id="products"></div>
-</div>
+<input class="search" id="search" placeholder="🔍 Search your favorite product..." oninput="filterProducts()">
+
+<h2 class="heading">✦ Explore Categories</h2>
+<section class="categories">
+ <a class="category" href="#shop">🔥<b>Free Fire</b></a>
+ <a class="category" href="#shop">🎮<b>PUBG UC</b></a>
+ <a class="category" href="#shop">🎵<b>TikTok</b></a>
+ <a class="category" href="#shop">▶️<b>YouTube</b></a>
+ <a class="category" href="#shop">🎬<b>CapCut</b></a>
+ <a class="category" href="#shop">🎁<b>Gift Cards</b></a>
+ <a class="category" href="#shop">📱<b>Social</b></a>
+ <a class="category" href="#shop">✨<b>More</b></a>
 </section>
 
-<section id="contact" class="hidden">
-<div class="card">
-<h2>📞 Customer Support</h2>
-<p>WhatsApp: 01876411930</p>
-<button onclick="window.open('https://wa.me/8801876411930','_blank')">WhatsApp Support</button>
-<hr>
-<p>Telegram Support</p>
-<button onclick="window.open('https://t.me/CTKAKASHFF','_blank')">Telegram</button>
-</div>
+<section id="shop">
+ <h2 class="heading">💎 Popular Products</h2>
+ <div class="products" id="products">
+  <article class="product" data-name="free fire diamonds">
+   <div class="emoji">🔥</div>
+   <h3>Free Fire Diamonds BD</h3>
+   <p>UID Top Up | Bangladesh</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('Free Fire Diamonds BD')">Order Now</button>
+  </article>
+  <article class="product" data-name="weekly membership">
+   <div class="emoji">💎</div>
+   <h3>Weekly Membership</h3>
+   <p>Free Fire BD</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('Weekly Membership')">Order Now</button>
+  </article>
+  <article class="product" data-name="monthly membership">
+   <div class="emoji">👑</div>
+   <h3>Monthly Membership</h3>
+   <p>Free Fire BD</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('Monthly Membership')">Order Now</button>
+  </article>
+  <article class="product" data-name="level up pass">
+   <div class="emoji">🚀</div>
+   <h3>Level Up Pass BD</h3>
+   <p>Free Fire BD</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('Level Up Pass BD')">Order Now</button>
+  </article>
+  <article class="product" data-name="pubg uc">
+   <div class="emoji">🎮</div>
+   <h3>PUBG UC</h3>
+   <p>Game Top Up</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('PUBG UC')">Order Now</button>
+  </article>
+  <article class="product" data-name="tiktok coins">
+   <div class="emoji">🎵</div>
+   <h3>TikTok Coins</h3>
+   <p>Digital Coins</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('TikTok Coins')">Order Now</button>
+  </article>
+  <article class="product" data-name="youtube premium">
+   <div class="emoji">▶️</div>
+   <h3>YouTube Premium</h3>
+   <p>Subscription Service</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('YouTube Premium')">Order Now</button>
+  </article>
+  <article class="product" data-name="capcut pro">
+   <div class="emoji">🎬</div>
+   <h3>CapCut Pro</h3>
+   <p>Editing Subscription</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('CapCut Pro')">Order Now</button>
+  </article>
+  <article class="product" data-name="spotify premium">
+   <div class="emoji">🎧</div>
+   <h3>Spotify Premium</h3>
+   <p>Music Subscription</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('Spotify Premium')">Order Now</button>
+  </article>
+  <article class="product" data-name="google play gift card">
+   <div class="emoji">🎁</div>
+   <h3>Google Play Gift Card</h3>
+   <p>Digital Gift Card</p>
+   <div class="price">Price Coming Soon</div>
+   <button class="order-btn" onclick="order('Google Play Gift Card')">Order Now</button>
+  </article>
+ </div>
 </section>
 
-<section id="admin" class="hidden">
-<div class="card">
-<h2>🔐 Admin Login</h2>
-<p class="small">এটি ব্যক্তিগত নিরাপদ লগইন নয়; ডেমো ব্যবস্থাটি শুধু পরীক্ষার জন্য।</p>
-<input id="adminPass" type="password" placeholder="Demo Password">
-<button onclick="login()">Login</button>
-<p id="loginMessage" class="small"></p>
-</div>
+<section class="offer" id="offers">
+ <small>✨ RIYA TOP UP SPECIAL</small>
+ <h2>Premium Digital Collection</h2>
+ <p>Explore games, subscriptions and digital services.</p>
+ <a href="#shop" class="primary">Shop Now →</a>
+</section>
 
-<div id="adminPanel" class="card hidden">
-<h2>⚙️ Admin Dashboard</h2>
-<p>প্যাকেজ যোগ, দাম পরিবর্তন ও ডিলিট করতে পারবে।</p>
+<h2 class="heading">💜 Store Features</h2>
+<section class="features">
+ <div class="feature">⚡<b>Quick Ordering</b><small>Easy order request</small></div>
+ <div class="feature">🔒<b>Privacy First</b><small>Customer privacy</small></div>
+ <div class="feature">🎧<b>Support</b><small>Contact our team</small></div>
+ <div class="feature">💎<b>Premium Store</b><small>Digital collection</small></div>
+</section>
 
-<h3>➕ নতুন প্যাকেজ</h3>
-<input id="newName" placeholder="প্যাকেজের নাম">
-<select id="newCat">
-<option>Free Fire</option>
-<option>PUBG</option>
-<option>TikTok</option>
-<option>Subscription</option>
-</select>
-<input id="newPrice" type="number" min="0" placeholder="দাম">
-<input id="newEmoji" placeholder="Emoji যেমন 💎">
-<button onclick="addProduct()">Add Package</button>
+<section class="panel" id="account">
+ <h2>👤 My Account</h2>
+ <p>Account interface preview</p>
+ <input placeholder="Your Name">
+ <input placeholder="Your Email">
+ <button class="order-btn" onclick="alert('Demo only: account system is not connected yet.')">Continue (Demo)</button>
+</section>
 
-<hr>
-<h3>📦 সব প্যাকেজ পরিচালনা</h3>
-<div id="adminProducts"></div>
-<button onclick="logout()" style="background:#b91c1c">Logout</button>
-</div>
+<section class="panel" id="wallet">
+ <h2>💰 Add Money</h2>
+ <p>Wallet preview — no real payment is collected here.</p>
+ <input type="number" placeholder="Enter amount (Demo)" min="1">
+ <button class="order-btn" onclick="alert('Demo only. Real wallet and payment processing are not connected.')">Submit Demo Request</button>
+</section>
+
+<section class="panel" id="orders">
+ <h2>📦 My Orders</h2>
+ <p>Your order tracking interface will appear here when a secure order system is connected.</p>
+</section>
+
+<section class="panel" id="support">
+ <h2>🎧 Customer Support</h2>
+ <p>Need help? Contact RIYA TOP UP.</p>
+ <a class="primary" href="https://wa.me/8801876411930">WhatsApp Support</a>
+ <a class="primary" href="https://t.me/CTKAKASHFF">Telegram</a>
 </section>
 
 </main>
 
-<footer>RIYA TOP UP © 2027</footer>
+<footer>
+ <h2 style="color:#d8b4fe">RIYA TOP UP</h2>
+ Premium Digital Shopping Store
+ <p>© 2027 RIYA TOP UP. All Rights Reserved.</p>
+ <a href="#shop">Shop</a>
+ <a href="#offers">Offers</a>
+ <a href="#support">Support</a>
+</footer>
+
+<nav class="bottom-nav">
+ <a href="#"><span>🏠</span>Home</a>
+ <a href="#shop"><span>🛍️</span>Shop</a>
+ <a href="#wallet"><span>💰</span>Wallet</a>
+ <a href="#orders"><span>📦</span>Orders</a>
+ <a href="#account"><span>👤</span>Account</a>
+</nav>
 
 <script>
-const defaultData=[
-{id:1,name:"Free Fire Diamond",cat:"Free Fire",price:0,emoji:"💎"},
-{id:2,name:"Weekly Membership",cat:"Free Fire",price:0,emoji:"🎫"},
-{id:3,name:"Monthly Membership",cat:"Free Fire",price:0,emoji:"🎟️"},
-{id:4,name:"Level Up Pass",cat:"Free Fire",price:0,emoji:"🚀"},
-{id:5,name:"PUBG UC",cat:"PUBG",price:0,emoji:"🎮"},
-{id:6,name:"TikTok Coins",cat:"TikTok",price:0,emoji:"🪙"},
-{id:7,name:"YouTube Premium",cat:"Subscription",price:0,emoji:"▶️"},
-{id:8,name:"Spotify Premium",cat:"Subscription",price:0,emoji:"🎵"}
-];
-
-let data;
-try{
-data=JSON.parse(localStorage.getItem("riyaProducts"))||defaultData;
-}catch(e){data=defaultData;}
-
-function save(){
-localStorage.setItem("riyaProducts",JSON.stringify(data));
-render();
-renderAdmin();
+function filterProducts(){
+ const value=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.product').forEach(item=>{
+  item.classList.toggle('hidden',
+   !item.dataset.name.includes(value));
+ });
 }
-
-function show(id){
-document.querySelectorAll("main section").forEach(s=>s.style.display="none");
-document.getElementById(id).style.display="block";
-if(id==="services")render();
-if(id==="admin")renderAdmin();
+function order(product){
+ const message="Hello RIYA TOP UP! I want to order: "+product;
+ window.open("https://wa.me/8801876411930?text="+encodeURIComponent(message),"_blank");
 }
-
-function filter(cat){
-show("services");
-document.getElementById("category").value=cat;
-render();
-}
-
-function render(){
-let cat=document.getElementById("category").value;
-let q=document.getElementById("search").value.toLowerCase();
-let list=data.filter(p=>(cat==="all"||p.cat===cat)&&p.name.toLowerCase().includes(q));
-document.getElementById("products").innerHTML=list.map(p=>`
-<div class="product">
-<div class="emoji">${p.emoji}</div>
-<b>${escapeHTML(p.name)}</b>
-<div class="price">${Number(p.price)>0?"৳"+p.price:"Price Coming Soon"}</div>
-<button onclick="order(${p.id})">Order Now</button>
-</div>`).join("");
-}
-
-function order(id){
-let p=data.find(x=>x.id===id);
-if(!p)return;
-if(Number(p.price)<=0){
-alert("এই প্যাকেজের দাম এখনো যোগ করা হয়নি।");
-return;
-}
-let uid=prompt("আপনার Player UID লিখুন:");
-if(!uid)return;
-let msg="RIYA TOP UP ORDER\nPackage: "+p.name+"\nPrice: ৳"+p.price+"\nPlayer UID: "+uid;
-window.open("https://wa.me/8801876411930?text="+encodeURIComponent(msg),"_blank");
-}
-
-function login(){
-let pass=document.getElementById("adminPass").value;
-if(pass==="CHANGE-THIS-DEMO"){
-document.getElementById("adminPanel").classList.remove("hidden");
-document.getElementById("loginMessage").innerText="Demo Login Successful";
-renderAdmin();
-}else{
-document.getElementById("loginMessage").innerText="ভুল পাসওয়ার্ড";
-}
-}
-
-function logout(){
-document.getElementById("adminPanel").classList.add("hidden");
-document.getElementById("adminPass").value="";
-document.getElementById("loginMessage").innerText="";
-}
-
-function addProduct(){
-let name=document.getElementById("newName").value.trim();
-let cat=document.getElementById("newCat").value;
-let price=Number(document.getElementById("newPrice").value);
-let emoji=document.getElementById("newEmoji").value.trim()||"📦";
-if(!name||!Number.isFinite(price)||price<0){
-alert("সঠিক নাম ও দাম দিন");
-return;
-}
-data.push({id:Date.now(),name,cat,price,emoji});
-save();
-document.getElementById("newName").value="";
-document.getElementById("newPrice").value="";
-document.getElementById("newEmoji").value="";
-alert("প্যাকেজ যোগ হয়েছে");
-}
-
-function changePrice(id){
-let p=data.find(x=>x.id===id);
-if(!p)return;
-let value=prompt("নতুন দাম লিখুন:",p.price);
-if(value===null)return;
-let price=Number(value);
-if(value.trim()===""||!Number.isFinite(price)||price<0){
-alert("সঠিক দাম দিন");
-return;
-}
-p.price=price;
-save();
-}
-
-function changeName(id){
-let p=data.find(x=>x.id===id);
-if(!p)return;
-let name=prompt("নতুন নাম লিখুন:",p.name);
-if(name&&name.trim()){
-p.name=name.trim();
-save();
-}
-}
-
-function deleteProduct(id){
-if(!confirm("এই প্যাকেজটি মুছে ফেলতে চান?"))return;
-data=data.filter(p=>p.id!==id);
-save();
-}
-
-function renderAdmin(){
-let el=document.getElementById("adminProducts");
-if(!el)return;
-el.innerHTML=data.map(p=>`
-<div class="admin-item">
-<b>${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</b>
-<p>সার্ভিস: ${escapeHTML(p.cat)} | দাম: ৳${p.price}</p>
-<div class="admin-actions">
-<button onclick="changePrice(${p.id})">দাম পরিবর্তন</button>
-<button onclick="changeName(${p.id})">নাম পরিবর্তন</button>
-<button style="background:#b91c1c" onclick="deleteProduct(${p.id})">Delete</button>
-</div>
-</div>`).join("");
-}
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-show("home");
-render();
 </script>
 </body>
 </html>
+
